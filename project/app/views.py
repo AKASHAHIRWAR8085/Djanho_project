@@ -59,7 +59,7 @@ def Login(req):
         if e=='admin@gmail.com' and p=='admin':
             a_data={
                 'id':1,
-                'name':'Admin Lakki',
+                'name':'Admin Akash',
                 'email':'admin@gmail.com',
                 'password':'admin',
                 'image':'images/admin.png'
@@ -198,5 +198,28 @@ def show_emp(req):
 def empdashboard(req):
     if 'emp_id' in req.session:
         eid=req.session.get('emp_id')
-        emp_data=Employee.objects.get(id=eid)
-        return render(req,'empdashboard.html',{'data':emp_data})   
+        emp_data = AddEmployee.objects.get(id=eid)
+        return render(req, 'empdashboard.html',{'data':emp_data})
+    else:
+        return redirect('Login')
+    
+def profile(req):
+   if 'emp_id' in req.session:
+      eid = req.session.get('emp_id')
+      emp_data = AddEmployee.objects.get(id=eid)
+      return render(req,'empdashboard.html',{'data':emp_data , 'profile':True})
+   return redirect('login')
+
+def setting(req):
+   if 'emp_id' in req.session:
+      eid = req.session.get('emp_id')
+      emp_data = AddEmployee.objects.get(id=eid)
+      return render(req,'empdashboard.html',{'data':emp_data , 'setting':True})
+   return redirect('login')
+
+def Query(req):
+   if 'emp_id' in req.session:
+      eid = req.session.get('emp_id')
+      emp_data = AddEmployee.objects.get(id=eid)
+      return render(req,'empdashboard.html',{'data':emp_data , 'Query':True})
+   return redirect('login')
