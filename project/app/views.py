@@ -66,20 +66,29 @@ def Login(req):
             }
             req.session['a_data']=a_data
             return redirect('admindeshboard')
+        # else:
+        #     user=Employee.objects.filter(Email=e)
+        #     if not user:
+        #         msg="Register First"
+        #         return redirect('Registration')
+        #     else:
+        #         userdata = Employee.objects.get(Email=e)
+        #         if p==userdata.Password:
+        #             req.session['user_id']=userdata.id 
+        #             return redirect('userdeshboard')
+        #         else:
+        #             msg='Email & password not mach'
+        #             return render(req, 'Login.html',{'x':msg})
         else:
-            user=Employee.objects.filter(Email=e)
-            if not user:
-                msg="Register First"
-                return redirect('Registration')
-            else:
-                userdata = Employee.objects.get(Email=e)
-                if p==userdata.Password:
-                    req.session['user_id']=userdata.id 
-                    return redirect('userdeshboard')
+            employee=AddEmployee.objects.filter(Email=e)
+            if employee:
+                emp_data=AddEmployee.objects.get(Email=e)
+                if p==emp_data.Code:
+                    req.session['emp_id']=emp_data.id
+                    return redirect('empdashboard')
                 else:
-                    msg='Email & password not mach'
-                    return render(req, 'Login.html',{'x':msg})
-            
+                    messages.warning(req,'Email & pass not mathed')
+                    return redirect('Login')
     return render(req,'Login.html')
 
 def userdeshboard(req):
@@ -163,12 +172,6 @@ def save_emp(req):
                  [ee],
                  fail_silently=False,
             )
-
-
-
-
-
-
             dept=AddEmployee.objects.filter(Email=ee)
             if dept:
                messages.warning(req,'Emploayee already exist')
@@ -191,3 +194,9 @@ def show_emp(req):
         return render(req,'admindeshboard.html',{'data':a_data , 'show_emp':True, 'departments':departments})
     else:
         return redirect('Login')
+
+def empdashboard(req):
+    if 'emp_id' in req.session:
+        eid=req.session.get('emp_id')
+        emp_data=Employee.objects.get(id=eid)
+        return render(req,'empdashboard.html',{'data':emp_data})   

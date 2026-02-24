@@ -30,3 +30,11 @@ class AddEmployee(models.Model):
     Images=models.ImageField(upload_to='image')
     Code=models.CharField(max_length=20)
     Departments=models.CharField(max_length=20, null=True)
+
+class Query(models.Model):
+    Name=models.CharField(max_length=50)
+    Email=models.EmailField()
+    Emp_id=models.BigIntegerField()
+    Dep=models.CharField(max_length=20)
+    Query=models.CharField(max_length=20)
+    Status=models.CharField(max_length=20)
